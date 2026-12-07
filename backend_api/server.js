@@ -6,16 +6,24 @@ const path = require('path');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
-const DATA_FILE = path.join(__dirname, 'menus.json');
+const DEFAULT_DATA_FILE = path.join(__dirname, 'menus.json');
+const DATA_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'menus.json')
+  : DEFAULT_DATA_FILE;
 const CATEGORIES = ['Makanan', 'Minuman', 'Camilan'];
 
 app.use(cors());
 app.use(express.json());
 
-let menus = loadMenus();
+function ensureDataFile() {
+  if (process.env.VERCEL && !fs.existsSync(DATA_FILE)) {
+    fs.copyFileSync(DEFAULT_DATA_FILE, DATA_FILE);
+  }
+}
 
 function loadMenus() {
   try {
+    ensureDataFile();
     const raw = fs.readFileSync(DATA_FILE, 'utf8');
     const parsed = JSON.parse(raw);
 
@@ -102,6 +110,8 @@ function validateMenuPayload(body) {
     },
   };
 }
+
+let menus = loadMenus();
 
 app.get('/', (req, res) => {
   res.json({
@@ -208,8 +218,12 @@ app.use((error, req, res, next) => {
   });
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server Warkop berjalan di http://localhost:${PORT}`);
-  console.log(`Endpoint untuk Android Emulator: http://10.0.2.2:${PORT}/menus`);
-  console.log(`Total menu awal: ${menus.length}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Server Warkop berjalan di http://localhost:${PORT}`);
+    console.log(`Endpoint untuk Android Emulator: http://10.0.2.2:${PORT}/menus`);
+    console.log(`Total menu awal: ${menus.length}`);
+  });
+}
+
+module.exports = app;

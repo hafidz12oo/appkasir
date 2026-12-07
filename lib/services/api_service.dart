@@ -8,7 +8,7 @@ import '../models/menu_model.dart';
 class ApiService {
   /// Ganti URL berikut dengan endpoint MockAPI milik Anda.
   /// Contoh format MockAPI: `https://xxxxx.mockapi.io/api/v1/menus`
-  static const String baseUrl = 'http://10.0.2.2:3000/menus';
+  static const String baseUrl = 'https://appkasir-xxxx.onrender.com/menus';
 
   static const Duration _timeout = Duration(seconds: 15);
 

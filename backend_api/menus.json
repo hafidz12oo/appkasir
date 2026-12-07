@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1",
+    "nama_menu": "Kopi Susu Gula Aren",
+    "kategori": "Minuman",
+    "harga": 18000,
+    "stok": 19,
+    "deskripsi": "Kopi robusta dengan susu segar dan gula aren asli."
+  },
+  {
+    "id": "2",
+    "nama_menu": "Indomie Goreng Spesial",
+    "kategori": "Makanan",
+    "harga": 15000,
+    "stok": 16,
+    "deskripsi": "Indomie goreng dengan telur, sosis, dan sayuran."
+  },
+  {
+    "id": "3",
+    "nama_menu": "Es Teh Manis",
+    "kategori": "Minuman",
+    "harga": 6000,
+    "stok": 40,
+    "deskripsi": "Teh manis dingin dengan es batu, segar untuk menemani santai."
+  },
+  {
+    "id": "4",
+    "nama_menu": "Tahu Crispy",
+    "kategori": "Camilan",
+    "harga": 10000,
+    "stok": 18,
+    "deskripsi": "Tahu goreng renyah dengan bumbu rahasia khas warkop."
+  },
+  {
+    "id": "5",
+    "nama_menu": "Nasi Goreng Warkop",
+    "kategori": "Makanan",
+    "harga": 20000,
+    "stok": 15,
+    "deskripsi": "Nasi goreng kampung dengan telur mata sapi dan kerupuk."
+  },
+  {
+    "id": "6",
+    "nama_menu": "few",
+    "kategori": "Camilan",
+    "harga": 333,
+    "stok": 3,
+    "deskripsi": "33333"
+  },
+  {
+    "id": "7",
+    "nama_menu": "ganja",
+    "kategori": "Makanan",
+    "harga": 2000000,
+    "stok": 70,
+    "deskripsi": "mabox"
+  }
+]
